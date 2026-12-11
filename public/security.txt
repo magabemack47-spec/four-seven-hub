@@ -1,6 +1,6 @@
 # Security contact for FOUR SEVEN RST
 
-Contact: mailto:+27602225117
+Contact: mailto:+27660332240
 Contact: https://four-seven-hub-net.vercel.app/#contact
 Encryption: https://four-seven-hub-net.vercel.app/pgp-key.txt
 Preferred-Languages: en
