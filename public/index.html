@@ -99,7 +99,6 @@
     .post .time { color: var(--text-muted); font-family: var(--font-mono); }
     .post .body { color: var(--text); line-height: 1.6; margin-bottom: 12px; font-size: 1.05rem; }
     
-    /* REPLY BOX STYLE */
     .reply-quote { background: rgba(0,0,0,0.3); border-left: 3px solid var(--text-muted); padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; font-size: 0.85rem; color: var(--text-muted); }
     .reply-quote span { color: var(--primary); font-weight: 700; font-family: var(--font-display); }
 
@@ -113,14 +112,17 @@
     .community-input-row button { margin-bottom: 0; flex: 0 0 auto; white-space: nowrap; }
     @media(max-width: 600px) { .community-input-row { flex-direction: column; } .community-input-row button { width: 100%; } }
 
-    /* RECORDING ANIMATION */
     .btn-recording { background: rgba(255, 50, 50, 0.2) !important; color: #ff4d4d !important; border: 1px solid #ff4d4d !important; animation: pulseRed 1.5s infinite; }
     @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); } }
 
     .gallery-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
     .gallery-item:hover { border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
-    .gallery-item img { width: 100%; height: 200px; object-fit: cover; cursor: pointer; transition: var(--transition); }
+    .gallery-img-wrap { position: relative; }
+    .gallery-item img { width: 100%; height: 200px; object-fit: cover; cursor: pointer; transition: var(--transition); display: block; }
     .gallery-item img:hover { opacity: 0.8; }
+    .download-img-btn { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; border-radius: 6px; font-size: 0.7rem; cursor: pointer; text-decoration: none; font-family: var(--font-display); font-weight: bold; backdrop-filter: blur(4px); }
+    .download-img-btn:hover { background: var(--primary); color: #000; }
+    
     .gallery-info { padding: 16px; }
     .gallery-info h4 { color: var(--text); margin-bottom: 4px; }
     .comment-box { background: rgba(0,0,0,0.2); border-radius: 6px; padding: 8px; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); max-height: 80px; overflow-y: auto; border: 1px solid var(--border); }
@@ -139,13 +141,15 @@
     .fs-close { position: absolute; top: 20px; right: 30px; font-size: 2rem; color: white; cursor: pointer; background: none; border: none; }
 
     .alert-item { background: rgba(255, 50, 50, 0.05); border: 1px solid rgba(255, 50, 50, 0.2); border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; gap: 12px; align-items: center; }
-    .alert-item img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; border: 1px solid #ff4d4d; }
+    .alert-item img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; border: 1px solid #ff4d4d; cursor: pointer; }
+    .download-alert-btn { background: rgba(255, 50, 50, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; padding: 4px 10px; border-radius: 4px; font-size: 0.65rem; cursor: pointer; margin-top: 6px; display: inline-block; text-decoration: none; }
+    .download-alert-btn:hover { background: #ff4d4d; color: #fff; }
     
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media(min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-box { background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); border-radius: var(--radius); padding: 20px; text-align: center; }
     .stat-box h3 { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 8px; }
     .stat-box .value { font-family: var(--font-display); font-size: 2rem; color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
-    @media(max-width: 600px) { .stats-grid { grid-template-columns: 1fr; } }
 
     .toast { position: fixed; bottom: 30px; right: 30px; background: var(--surface); border: 1px solid var(--primary); border-radius: 8px; padding: 16px 24px; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px var(--primary-glow); transform: translateY(100px); opacity: 0; transition: var(--transition); z-index: 10001; }
     .toast.show { transform: translateY(0); opacity: 1; }
@@ -243,7 +247,7 @@
       <div style="display:flex; gap:10px; margin-bottom:20px;">
         <input type="text" id="searchFree" placeholder="Search configs..." onkeyup="filterFreePlugs()" style="margin-bottom:0;">
       </div>
-      <p style="color:var(--text-muted); margin-bottom:24px;">Download free cloud configs via MediaFire or copy the Config ID.</p>
+      <p style="color:var(--text-muted); margin-bottom:24px;">Download free cloud configs via MediaFire.</p>
       <div id="freeGrid" class="grid-2"></div>
     </div>
   </section>
@@ -252,7 +256,7 @@
   <section id="supporters" class="page">
     <div class="card">
       <h2>SUPPORTERS</h2>
-      <p style="color:var(--text-muted); margin-bottom:24px;">Images from our community. Click to view full size.</p>
+      <p style="color:var(--text-muted); margin-bottom:24px;">Images from our community. Click to view full size or download.</p>
       <div class="grid-3" id="supportersGrid"></div>
     </div>
   </section>
@@ -322,12 +326,16 @@
           <div class="value" id="statVisitors">0</div>
         </div>
         <div class="stat-box">
-          <h3>SECURITY ALERTS</h3>
-          <div class="value" id="statAlerts" style="color:#ff4d4d; text-shadow:0 0 15px rgba(255,50,50,0.4);">0</div>
+          <h3>ONLINE NOW</h3>
+          <div class="value" id="statOnline" style="color:#00ffff; text-shadow:0 0 15px rgba(0,255,255,0.4);">0</div>
         </div>
         <div class="stat-box">
-          <h3>COMMUNITY POSTS</h3>
-          <div class="value" id="statPosts">0</div>
+          <h3>TOTAL DOWNLOADS</h3>
+          <div class="value" id="statDownloads" style="color:#ffaa00; text-shadow:0 0 15px rgba(255,170,0,0.4);">0</div>
+        </div>
+        <div class="stat-box">
+          <h3>SECURITY ALERTS</h3>
+          <div class="value" id="statAlerts" style="color:#ff4d4d; text-shadow:0 0 15px rgba(255,50,50,0.4);">0</div>
         </div>
       </div>
 
@@ -361,7 +369,6 @@
         <h2>FREE PLUGS MANAGEMENT</h2>
         <input id="fTitle" placeholder="Config Title (e.g., HC Cloud)">
         <input id="fLink" placeholder="MediaFire Download Link (https://www.mediafire.com/...)">
-        <input id="fId" placeholder="Config ID (e.g., dbf8fabf-...)">
         <textarea id="fDesc" placeholder="Description..."></textarea>
         <button class="btn btn-primary btn-sm" onclick="addFree()">POST FREE CONFIG</button>
         <div id="adminFreeList" style="margin-top:20px;"></div>
@@ -377,7 +384,7 @@
 
       <div class="card">
         <h2>SECURITY ALERTS</h2>
-        <p style="color:var(--text-muted); margin-bottom:12px;">Camera captures from failed password attempts.</p>
+        <p style="color:var(--text-muted); margin-bottom:12px;">Click photo to view fullscreen or download.</p>
         <div id="securityAlerts"></div>
         <button class="btn btn-danger btn-sm" onclick="clearAlerts()" style="margin-top:10px;">CLEAR ALERTS</button>
       </div>
@@ -416,7 +423,9 @@
 
 <!-- BACK TO TOP -->
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>  <script>
-    // FIREBASE
+    // ==========================================
+    // FIREBASE CONFIGURATION
+    // ==========================================
     const fbConfig = { databaseURL: "https://four-seven-net-site-default-rtdb.firebaseio.com" };
     firebase.initializeApp(fbConfig);
     const db = firebase.database();
@@ -429,10 +438,12 @@
     let cameraStream = null;
     let passAttempts = 0;
     const ADMIN_PASS = "legend"; 
-    let replyTarget = null; // Holds the name and ID of the post being replied to
+    let replyTarget = null;
+    let myUserId = localStorage.getItem('trelux_uid') || 'user_' + Date.now();
+    localStorage.setItem('trelux_uid', myUserId);
 
     // ==========================================
-    // INITIALIZATION
+    // INITIALIZATION & LIVE STATUS
     // ==========================================
     
     function updateClock() {
@@ -457,19 +468,35 @@
       startCamera();
     }
 
-    function trackVisitor() {
-      try {
-        if(!localStorage.getItem('trelux_visited')) {
-          db.ref('total_visitors').transaction(v => (v || 0) + 1);
-          localStorage.setItem('trelux_visited', 'true');
+    // TRACK ONLINE USERS & VISITORS
+    try {
+      const connectionsRef = db.ref('online_users');
+      const connectedRef = db.ref('.info/connected');
+      connectedRef.on('value', (snap) => {
+        if (snap.val() === true) {
+          const con = connectionsRef.push();
+          con.onDisconnect().remove();
+          con.set({ time: Date.now(), user: myUserId });
         }
-      } catch(e) {}
-    }
-    trackVisitor();
+      });
+      connectionsRef.on('value', s => {
+        if($('statOnline')) $('statOnline').innerText = Object.keys(s.val() || {}).length;
+      });
 
-    db.ref('total_visitors').on('value', s => {
-      if($('statVisitors')) $('statVisitors').innerText = s.val() || 0;
-    });
+      // Track total visitors
+      if(!localStorage.getItem('trelux_visited')) {
+        db.ref('total_visitors').transaction(v => (v || 0) + 1);
+        localStorage.setItem('trelux_visited', 'true');
+      }
+      db.ref('total_visitors').on('value', s => {
+        if($('statVisitors')) $('statVisitors').innerText = s.val() || 0;
+      });
+
+      // Track total downloads
+      db.ref('total_downloads').on('value', s => {
+        if($('statDownloads')) $('statDownloads').innerText = s.val() || 0;
+      });
+    } catch(e) { console.log("Firebase tracking blocked (Check rules)"); }
 
     function toggleMenu() { $('sidebar').classList.toggle('open'); }
     function showPage(id) {
@@ -580,14 +607,8 @@
         grid.innerHTML += `
           <div class="card" style="margin:0;">
             <h3 style="color:var(--primary); margin-bottom:8px;">${c.title}</h3>
-            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">${c.desc}</p>
-            <div style="background:rgba(0,0,0,0.3); padding:10px; border-radius:6px; font-family:var(--font-mono); font-size:0.8rem; word-break:break-all; border:1px solid var(--border); margin-bottom:12px;">
-              ID: ${c.id}
-            </div>
-            <div style="display:flex; gap:10px;">
-              <a href="${c.link}" target="_blank" class="btn btn-primary" style="flex:1;">DOWNLOAD</a>
-              <button class="btn btn-outline" style="flex:1;" onclick="navigator.clipboard.writeText('${c.id}'); showToast('Copied', 'Config ID copied')">COPY ID</button>
-            </div>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">${c.desc}</p>
+            <a href="${c.link}" target="_blank" class="btn btn-primary" style="width:100%;" onclick="db.ref('total_downloads').transaction(v => (v || 0) + 1)">DOWNLOAD FILE</a>
           </div>
         `;
       });
@@ -603,24 +624,38 @@
     }
 
     function addFree() {
-      const title = $('fTitle').value.trim(); const link = $('fLink').value.trim(); const id = $('fId').value.trim(); const desc = $('fDesc').value.trim();
-      if(!title || !id || !link) return showToast('Error', 'Fill all fields');
-      db.ref('free_configs').push({ title, id, link, desc });
-      $('fTitle').value = ''; $('fLink').value = ''; $('fId').value = ''; $('fDesc').value = '';
+      const title = $('fTitle').value.trim(); const link = $('fLink').value.trim(); const desc = $('fDesc').value.trim();
+      if(!title || !link) return showToast('Error', 'Fill title and link');
+      db.ref('free_configs').push({ title, link, desc });
+      $('fTitle').value = ''; $('fLink').value = ''; $('fDesc').value = '';
       showToast('Success', 'Free config added');
     }
 
+    // ==========================================
+    // SUPPORTERS (LIKES & DOWNLOADS)
+    // ==========================================
+    
     db.ref('supporters').on('value', s => {
       const grid = $('supportersGrid'); const adminList = $('adminSupportersList');
       if(!grid) return; grid.innerHTML = ''; if(adminList) adminList.innerHTML = '';
       const data = s.val() || {};
       Object.keys(data).forEach(k => {
         const item = data[k];
+        const likes = item.likes || {};
+        const hasLiked = likes[myUserId];
+        const likeCount = Object.keys(likes).length;
+        
         grid.innerHTML += `
           <div class="gallery-item">
-            <img src="${item.image}" onclick="openFS('${item.image}')" alt="Supporter">
+            <div class="gallery-img-wrap">
+              <img src="${item.image}" onclick="openFS('${item.image}')" alt="Supporter">
+              <a href="${item.image}" download="trelux_${item.title}.jpg" class="download-img-btn" onclick="event.stopPropagation()">DOWNLOAD</a>
+            </div>
             <div class="gallery-info">
               <h4>${item.title}</h4>
+              <button onclick="likeImage('${k}')" class="btn ${hasLiked ? 'btn-primary' : 'btn-outline'} btn-sm" style="width:100%; margin-bottom:10px;">
+                ${hasLiked ? 'LIKED' : 'LIKE'} (${likeCount})
+              </button>
               <div class="comment-box" id="comments_${k}">Loading comments...</div>
               <div class="comment-input">
                 <input id="cName_${k}" placeholder="Name">
@@ -635,13 +670,21 @@
       });
     });
 
+    function likeImage(id) {
+      const ref = db.ref(`supporters/${id}/likes/${myUserId}`);
+      ref.once('value', s => {
+        if(s.exists()) ref.remove();
+        else ref.set(true);
+      });
+    }
+
     function uploadSupporterImage() {
       const title = $('supTitle').value.trim(); const file = $('supImage').files[0];
       if(!title || !file) return showToast('Error', 'Enter title and select image');
       if(file.size > 2000000) return showToast('Error', 'Image too large (Max 2MB)');
       const reader = new FileReader();
       reader.onload = function(e) {
-        db.ref('supporters').push({ title, image: e.target.result, time: Date.now() });
+        db.ref('supporters').push({ title, image: e.target.result, time: Date.now(), likes: {} });
         $('supTitle').value = ''; $('supImage').value = '';
         showToast('Success', 'Image uploaded');
       };
@@ -687,7 +730,6 @@
       const data = s.val() || {};
       
       if($('postCountDisplay')) $('postCountDisplay').textContent = Object.keys(data).length + ' posts';
-      if($('statPosts')) $('statPosts').innerText = Object.keys(data).length;
 
       if(Object.keys(data).length === 0) {
         feed.innerHTML = '<p style="color:var(--text-muted);">No posts yet. Be the first!</p>';
@@ -699,17 +741,15 @@
         const time = new Date(p.time).toLocaleString();
         let content = p.isVoice ? `<audio controls src="${p.voice}" style="width:100%; margin-top:8px;"></audio>` : p.msg;
         
-        // Reply Quote Box
         let quoteHTML = '';
         if (p.replyTo) {
           quoteHTML = `<div class="reply-quote"><span>@${p.replyTo.name}</span>: ${p.replyTo.text}</div>`;
         }
 
         const likes = p.likes || {};
-        const userLiked = likes[localStorage.getItem('trelux_user') || 'anon'];
+        const userLiked = likes[myUserId];
         const likeCount = Object.keys(likes).length;
 
-        // Render Post
         feed.innerHTML += `
           <div class="post">
             <div class="head"><span class="name">${p.name}</span><span class="time">${time}</span></div>
@@ -722,15 +762,12 @@
           </div>
         `;
         
-        // Render Admin List
         if(adminList) adminList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:10px 0;"><span>${p.name}: ${p.isVoice?'[Voice Note]':p.msg.substring(0,20)}...</span><button class="btn btn-danger btn-sm" onclick="db.ref('community/${k}').remove()">DELETE</button></div>`;
       });
     });
 
     function likePost(id) {
-      const userId = localStorage.getItem('trelux_user') || 'anon_' + Date.now();
-      localStorage.setItem('trelux_user', userId);
-      const ref = db.ref('community/' + id + '/likes/' + userId);
+      const ref = db.ref(`community/${id}/likes/${myUserId}`);
       ref.once('value', s => {
         if(s.exists()) ref.remove();
         else ref.set(true);
@@ -795,7 +832,7 @@
     }
 
     // ==========================================
-    // ADMIN PANEL & SECURITY
+    // ADMIN PANEL & SECURITY (FULLSCREEN ALERTS)
     // ==========================================
     
     function verifyPanel() {
@@ -838,8 +875,12 @@
       if(!el) return;
       el.innerHTML = Object.keys(data).reverse().map(k => `
         <div class="alert-item">
-          <img src="${data[k].image}">
-          <div><b>Time:</b> ${new Date(data[k].time).toLocaleString()}<br><b>Status:</b> Intruder</div>
+          <img src="${data[k].image}" onclick="openFS('${data[k].image}')">
+          <div>
+            <b>Time:</b> ${new Date(data[k].time).toLocaleString()}<br>
+            <b>Status:</b> Intruder<br>
+            <a href="${data[k].image}" download="intruder_${k}.jpg" class="download-alert-btn">DOWNLOAD PHOTO</a>
+          </div>
         </div>
       `).join('') || '<p style="color:var(--text-muted)">No alerts.</p>';
     });
