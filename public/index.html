@@ -440,7 +440,7 @@
 </div>
 
 <!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>  <script>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>    <script>
     // ==========================================
     // FIREBASE CONFIGURATION
     // ==========================================
@@ -501,7 +501,6 @@
         if($('statOnline')) $('statOnline').innerText = Object.keys(s.val() || {}).length;
       });
 
-      // Track total visitors
       if(!localStorage.getItem('trelux_visited')) {
         db.ref('total_visitors').transaction(v => (v || 0) + 1);
         localStorage.setItem('trelux_visited', 'true');
@@ -510,11 +509,10 @@
         if($('statVisitors')) $('statVisitors').innerText = s.val() || 0;
       });
 
-      // Track total downloads
       db.ref('total_downloads').on('value', s => {
         if($('statDownloads')) $('statDownloads').innerText = s.val() || 0;
       });
-    } catch(e) { console.log("Firebase tracking blocked (Check rules)"); }
+    } catch(e) { console.log("Firebase tracking blocked"); }
 
     function toggleMenu() { $('sidebar').classList.toggle('open'); }
     function showPage(id) {
@@ -538,7 +536,7 @@
     function closeFS() { $('fsOverlay').classList.remove('show'); }
 
     // ==========================================
-    // DATA MANAGEMENT
+    // DATA MANAGEMENT (WITH STRICT VALIDATION)
     // ==========================================
 
     db.ref('broadcast').on('value', s => {
@@ -596,8 +594,13 @@
     });
 
     function addPremium() {
-      const title = $('pTitle').value.trim(); const price = $('pPrice').value.trim(); const desc = $('pDesc').value.trim();
-      if(!title || !price) return showToast('Error', 'Fill title and price');
+      const title = $('pTitle').value.trim(); 
+      const price = $('pPrice').value.trim(); 
+      const desc = $('pDesc').value.trim();
+      
+      if(!title || !price) return showToast('Error', 'Fill in both Title and Price');
+      if(title.includes('http') || title.includes('www.')) return showToast('Error', 'Title cannot be a link');
+      
       db.ref('premium_plans').push({ title, price, desc });
       $('pTitle').value = ''; $('pPrice').value = ''; $('pDesc').value = '';
       showToast('Success', 'Plan added');
@@ -642,8 +645,14 @@
     }
 
     function addFree() {
-      const title = $('fTitle').value.trim(); const link = $('fLink').value.trim(); const desc = $('fDesc').value.trim();
-      if(!title || !link) return showToast('Error', 'Fill title and link');
+      const title = $('fTitle').value.trim(); 
+      const link = $('fLink').value.trim(); 
+      const desc = $('fDesc').value.trim();
+      
+      if(!title || !link) return showToast('Error', 'Fill in both Title and MediaFire Link');
+      if(title.includes('http') || title.includes('www.')) return showToast('Error', 'Title cannot be a link');
+      if(!link.includes('http')) return showToast('Error', 'Must be a valid download URL');
+      
       db.ref('free_configs').push({ title, link, desc });
       $('fTitle').value = ''; $('fLink').value = ''; $('fDesc').value = '';
       showToast('Success', 'Free config added');
@@ -905,6 +914,7 @@
 
     function clearAlerts() { db.ref('security_alerts').remove(); showToast('Cleared', 'Alerts removed'); }
 
+    // AUTO-LOGIN CHECK
     if(sessionStorage.getItem('trelux_admin') === 'true') {
       $('panelLogin').style.display = 'none';
       $('panelContent').style.display = 'block';
