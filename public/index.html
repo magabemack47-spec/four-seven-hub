@@ -235,7 +235,7 @@
   <section id="premium" class="page">
     <div class="card">
       <h2>PREMIUM PLUGS</h2>
-      <p style="color:var(--text-muted); margin-bottom:24px;">Choose your package. Fast & stable connections. All orders go directly to WhatsApp.</p>
+      <p style="color:var(--text-muted); margin-bottom:24px;">Choose your package. Fast & stable connections.</p>
       <div class="grid-3" id="premiumGrid"></div>
     </div>
   </section>
@@ -293,40 +293,21 @@
     </div>
   </section>
 
-<!-- SETTINGS -->
-<section id="settings" class="page">
-  <div class="card">
-    <h2>SETTINGS / ABOUT</h2>
-    <div style="text-align:center; padding:30px 0;">
-      <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:8px; text-shadow: 0 0 10px var(--primary-glow);">CREATOR</h3>
-      <p class="mono" style="color:var(--text); margin-bottom:20px; font-size: 1.1rem;">ꜱᴇʟʟᴏ ᴀᴋᴀ ꜰᴏᴜʀ × ꜱᴇᴠᴇɴ</p>
-      
-      <p style="color:var(--text-muted); font-size:0.95rem; max-width:600px; margin:0 auto 24px auto;">
-        Trelux VPN was built to provide premium, stable connections to our community. 
-        I am dedicated to fast service, secure lines, and keeping you plugged in.
-      </p>
-
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 600px; margin: 0 auto;">
-        <div style="background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); padding: 10px 20px; border-radius: 8px;">
-          <span class="mono" style="color: var(--primary);">sɴɪғғʟ</span>
-        </div>
-        <div style="background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); padding: 10px 20px; border-radius: 8px;">
-          <span class="mono" style="color: var(--primary);">ʜᴜɴᴛɪɴɢ</span>
-        </div>
-        <div style="background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); padding: 10px 20px; border-radius: 8px;">
-          <span class="mono" style="color: var(--primary);">ᴄʀᴇᴀᴛᴏʀ</span>
-        </div>
-        <div style="background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); padding: 10px 20px; border-radius: 8px;">
-          <span class="mono" style="color: var(--primary);">ᴛᴇʀᴍᴜx ᴍᴀsᴛᴇʀ</span>
-        </div>
-        <div style="background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); padding: 10px 20px; border-radius: 8px;">
-          <span class="mono" style="color: var(--primary);">ᴀᴘᴋ & ᴡᴇʙ ᴅᴇᴠ</span>
-        </div>
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <div class="card">
+      <h2>SETTINGS / ABOUT</h2>
+      <div style="text-align:center; padding:30px 0;">
+        <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:8px; text-shadow: 0 0 10px var(--primary-glow);">CREATOR</h3>
+        <p class="mono" style="color:var(--text); margin-bottom:20px;">ꜱᴇʟʟᴏ ᴀᴋᴀ ꜰᴏᴜʀ × ꜱᴇᴠᴇɴ</p>
+        <p style="color:var(--text-muted); font-size:0.95rem; max-width:600px; margin:0 auto;">
+          Trelux VPN was built to provide premium, stable connections to our community. 
+          We are dedicated to fast service, secure lines, and keeping you plugged in.
+        </p>
       </div>
-      
     </div>
-  </div>
-</section>
+  </section>
+
   <!-- PANEL -->
   <section id="panel" class="page">
     <div class="card" id="panelLogin">
@@ -352,8 +333,8 @@
           <div class="value" id="statDownloads" style="color:#ffaa00; text-shadow:0 0 15px rgba(255,170,0,0.4);">0</div>
         </div>
         <div class="stat-box">
-          <h3>SECURITY ALERTS</h3>
-          <div class="value" id="statAlerts" style="color:#ff4d4d; text-shadow:0 0 15px rgba(255,50,50,0.4);">0</div>
+          <h3>ORDERS SENT</h3>
+          <div class="value" id="statOrders" style="color:#ff00ff; text-shadow:0 0 15px rgba(255,0,255,0.4);">0</div>
         </div>
       </div>
 
@@ -427,6 +408,28 @@
   </div>
 </div>
 
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal" style="text-align: left;">
+    <h2 style="text-align: center; margin-bottom: 10px;">BUY PLUG</h2>
+    <p style="color:var(--primary); font-family:var(--font-mono); text-align:center; margin-bottom: 20px;" id="checkoutItemDisplay">Item Details</p>
+    
+    <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">Your Name</label>
+    <input type="text" id="checkoutName" placeholder="Enter your name...">
+    
+    <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">Payment Method</label>
+    <select id="checkoutPayment">
+      <option value="1 Voucher">1 Voucher</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+    </select>
+    
+    <div style="display:flex; gap:10px; margin-top:20px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeCheckout()">CANCEL</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="sendWhatsAppOrder()">SEND ORDER</button>
+    </div>
+  </div>
+</div>
+
 <!-- FULLSCREEN IMAGE -->
 <div class="fs-overlay" id="fsOverlay" onclick="closeFS()">
   <button class="fs-close" onclick="closeFS()">X</button>
@@ -440,143 +443,184 @@
 </div>
 
 <!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>      <script>
-    // ==========================================
-    // FIREBASE CONFIGURATION
-    // ==========================================
-    const fbConfig = { databaseURL: "https://four-seven-net-site-default-rtdb.firebaseio.com" };
-    firebase.initializeApp(fbConfig);
-    const db = firebase.database();
-    const $ = id => document.getElementById(id);
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button><script>
+  // ==========================================
+  // FIREBASE CONFIGURATION
+  // ==========================================
+  const fbConfig = { databaseURL: "https://four-seven-net-site-default-rtdb.firebaseio.com" };
+  firebase.initializeApp(fbConfig);
+  const db = firebase.database();
+  const $ = id => document.getElementById(id);
 
-    // STATE
-    let isRecording = false;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let cameraStream = null;
-    let passAttempts = 0;
-    const ADMIN_PASS = "legend"; 
-    const DELETE_PASS = "legend 47"; // <--- NEW DELETE PASSWORD
-    let replyTarget = null;
-    let myUserId = localStorage.getItem('trelux_uid') || 'user_' + Date.now();
-    localStorage.setItem('trelux_uid', myUserId);
+  // STATE
+  let isRecording = false;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let cameraStream = null;
+  let passAttempts = 0;
+  const ADMIN_PASS = "1947"; 
+  const DELETE_PASS = "1947"; 
+  let replyTarget = null;
+  let myUserId = localStorage.getItem('trelux_uid') || 'user_' + Date.now();
+  localStorage.setItem('trelux_uid', myUserId);
 
-    // ==========================================
-    // INITIALIZATION & LIVE STATUS
-    // ==========================================
-    
-    function updateClock() {
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      $('liveClock').innerText = `${dateStr} | ${timeStr}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+  // ==========================================
+  // INITIALIZATION & LIVE STATUS
+  // ==========================================
+  
+  function updateClock() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    $('liveClock').innerText = `${dateStr} | ${timeStr}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
 
-    window.onscroll = function() {
-      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) $('backToTop').classList.add('show');
-      else $('backToTop').classList.remove('show');
-    };
+  window.onscroll = function() {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) $('backToTop').classList.add('show');
+    else $('backToTop').classList.remove('show');
+  };
 
-    if(!localStorage.getItem('trelux_policy')) $('policyOverlay').classList.add('show');
-    
-    function acceptPolicy() { 
-      localStorage.setItem('trelux_policy', 'true'); 
-      $('policyOverlay').classList.remove('show');
-      startCamera();
-    }
+  if(!localStorage.getItem('trelux_policy')) $('policyOverlay').classList.add('show');
+  
+  function acceptPolicy() { 
+    localStorage.setItem('trelux_policy', 'true'); 
+    $('policyOverlay').classList.remove('show');
+    startCamera();
+  }
 
-    // TRACK ONLINE USERS & VISITORS
-    try {
-      const connectionsRef = db.ref('online_users');
-      const connectedRef = db.ref('.info/connected');
-      connectedRef.on('value', (snap) => {
-        if (snap.val() === true) {
-          const con = connectionsRef.push();
-          con.onDisconnect().remove();
-          con.set({ time: Date.now(), user: myUserId });
-        }
-      });
-      connectionsRef.on('value', s => {
-        if($('statOnline')) $('statOnline').innerText = Object.keys(s.val() || {}).length;
-      });
-
-      if(!localStorage.getItem('trelux_visited')) {
-        db.ref('total_visitors').transaction(v => (v || 0) + 1);
-        localStorage.setItem('trelux_visited', 'true');
-      }
-      db.ref('total_visitors').on('value', s => {
-        if($('statVisitors')) $('statVisitors').innerText = s.val() || 0;
-      });
-
-      db.ref('total_downloads').on('value', s => {
-        if($('statDownloads')) $('statDownloads').innerText = s.val() || 0;
-      });
-    } catch(e) { console.log("Firebase tracking blocked"); }
-
-    function toggleMenu() { $('sidebar').classList.toggle('open'); }
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      $(id).classList.add('active');
-      document.querySelectorAll('.side-link').forEach(l => l.classList.remove('active'));
-      document.querySelectorAll('.side-link').forEach(l => {
-        if(l.textContent.toLowerCase().includes(id) || (id==='panel' && l.textContent.includes('Panel'))) l.classList.add('active');
-      });
-      if(window.innerWidth <= 768) $('sidebar').classList.remove('open');
-      window.scrollTo({top:0, behavior:'smooth'});
-    }
-
-    function showToast(title, msg) {
-      $('toastTitle').textContent = title; $('toastMsg').textContent = msg;
-      $('toast').classList.add('show');
-      setTimeout(() => $('toast').classList.remove('show'), 4000);
-    }
-
-    function openFS(src) { $('fsImage').src = src; $('fsOverlay').classList.add('show'); }
-    function closeFS() { $('fsOverlay').classList.remove('show'); }
-
-    // ==========================================
-    // DATA MANAGEMENT (WITH STRICT VALIDATION)
-    // ==========================================
-
-    db.ref('broadcast').on('value', s => {
-      const data = s.val();
-      if(data && data.msg && (data.expires - Date.now() > 0)) {
-        $('broadcastBanner').style.display = 'block';
-        $('broadcastMsg').textContent = data.msg;
-        const left = data.expires - Date.now();
-        const h = Math.floor(left / 3600000);
-        const m = Math.floor((left % 3600000) / 60000);
-        $('broadcastCountdown').textContent = `${h}h ${m}m`;
-      } else { 
-        $('broadcastBanner').style.display = 'none'; 
-        if(data) db.ref('broadcast').remove(); 
+  // TRACK ONLINE USERS, VISITORS, DOWNLOADS, ORDERS
+  try {
+    const connectionsRef = db.ref('online_users');
+    const connectedRef = db.ref('.info/connected');
+    connectedRef.on('value', (snap) => {
+      if (snap.val() === true) {
+        const con = connectionsRef.push();
+        con.onDisconnect().remove();
+        con.set({ time: Date.now(), user: myUserId });
       }
     });
-
-    function setBroadcast() {
-      const msg = $('broadcastInput').value.trim();
-      if(!msg) return showToast('Error', 'Type a message');
-      db.ref('broadcast').set({ msg, expires: Date.now() + (5 * 60 * 60 * 1000) });
-      $('broadcastInput').value = '';
-      showToast('Success', 'Broadcast deployed');
-    }
-
-    db.ref('settings/links').on('value', s => {
-      const d = s.val() || {};
-      if(d.group) $('linkGroup').href = d.group;
-      if(d.channel) $('linkChannel').href = d.channel;
-      if(d.group) $('setGroupLink').value = d.group;
-      if(d.channel) $('setChannelLink').value = d.channel;
+    connectionsRef.on('value', s => {
+      if($('statOnline')) $('statOnline').innerText = Object.keys(s.val() || {}).length;
     });
 
-    function saveSettings() {
-      db.ref('settings/links').set({ group: $('setGroupLink').value.trim(), channel: $('setChannelLink').value.trim() });
-      showToast('Success', 'Links updated');
+    if(!localStorage.getItem('trelux_visited')) {
+      db.ref('total_visitors').transaction(v => (v || 0) + 1);
+      localStorage.setItem('trelux_visited', 'true');
     }
+    db.ref('total_visitors').on('value', s => {
+      if($('statVisitors')) $('statVisitors').innerText = s.val() || 0;
+    });
 
-    db.ref('premium_plans').on('value', s => {
+    db.ref('total_downloads').on('value', s => {
+      if($('statDownloads')) $('statDownloads').innerText = s.val() || 0;
+    });
+
+    db.ref('total_orders').on('value', s => {
+      if($('statOrders')) $('statOrders').innerText = s.val() || 0;
+    });
+  } catch(e) { console.log("Firebase tracking blocked"); }
+
+  function toggleMenu() { $('sidebar').classList.toggle('open'); }
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    $(id).classList.add('active');
+    document.querySelectorAll('.side-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.side-link').forEach(l => {
+      if(l.textContent.toLowerCase().includes(id) || (id==='panel' && l.textContent.includes('Panel'))) l.classList.add('active');
+    });
+    if(window.innerWidth <= 768) $('sidebar').classList.remove('open');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function showToast(title, msg) {
+    $('toastTitle').textContent = title; $('toastMsg').textContent = msg;
+    $('toast').classList.add('show');
+    setTimeout(() => $('toast').classList.remove('show'), 4000);
+  }
+
+  function openFS(src) { $('fsImage').src = src; $('fsOverlay').classList.add('show'); }
+  function closeFS() { $('fsOverlay').classList.remove('show'); }
+
+  // ==========================================
+  // CHECKOUT SYSTEM (NEW)
+  // ==========================================
+  let currentCheckoutItem = null;
+
+  function openCheckout(id, title, price, desc) {
+    currentCheckoutItem = { title, price, desc };
+    document.getElementById('checkoutItemDisplay').innerText = `${title} - ${price} - ${desc}`;
+    
+    document.getElementById('checkoutName').value = '';
+    document.getElementById('checkoutPayment').value = '1 Voucher';
+    
+    document.getElementById('checkoutOverlay').classList.add('show');
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutOverlay').classList.remove('show');
+  }
+
+  function sendWhatsAppOrder() {
+    if(!currentCheckoutItem) return;
+    
+    const name = document.getElementById('checkoutName').value.trim();
+    const payment = document.getElementById('checkoutPayment').value;
+    
+    if(!name) return showToast('Error', 'Please enter your name');
+
+    const message = `TRELUX VPN - NEW ORDER\n\nName: ${name}\nPlug: ${currentCheckoutItem.title}\nPrice: ${currentCheckoutItem.price}\nValid: ${currentCheckoutItem.desc}\n\nPayment: ${payment}\n\nPlease confirm my order...`;
+    
+    db.ref('total_orders').transaction(v => (v || 0) + 1);
+    
+    const waNumber = "27622686991";
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    
+    window.open(waUrl, '_blank');
+    closeCheckout();
+    showToast('Success', 'Order sent to WhatsApp');
+  }
+
+  // ==========================================
+  // DATA MANAGEMENT
+  // ==========================================
+
+  db.ref('broadcast').on('value', s => {
+    const data = s.val();
+    if(data && data.msg && (data.expires - Date.now() > 0)) {
+      $('broadcastBanner').style.display = 'block';
+      $('broadcastMsg').textContent = data.msg;
+      const left = data.expires - Date.now();
+      const h = Math.floor(left / 3600000);
+      const m = Math.floor((left % 3600000) / 60000);
+      $('broadcastCountdown').textContent = `${h}h ${m}m`;
+    } else { 
+      $('broadcastBanner').style.display = 'none'; 
+      if(data) db.ref('broadcast').remove(); 
+    }
+  });
+
+  function setBroadcast() {
+    const msg = $('broadcastInput').value.trim();
+    if(!msg) return showToast('Error', 'Type a message');
+    db.ref('broadcast').set({ msg, expires: Date.now() + (5 * 60 * 60 * 1000) });
+    $('broadcastInput').value = '';
+    showToast('Success', 'Broadcast deployed');
+  }
+
+  db.ref('settings/links').on('value', s => {
+    const d = s.val() || {};
+    if(d.group) $('linkGroup').href = d.group;
+    if(d.channel) $('linkChannel').href = d.channel;
+    if(d.group) $('setGroupLink').value = d.group;
+    if(d.channel) $('setChannelLink').value = d.channel;
+  });
+
+  function saveSettings() {
+    db.ref('settings/links').set({ group: $('setGroupLink').value.trim(), channel: $('setChannelLink').value.trim() });
+    showToast('Success', 'Links updated');
+  }    db.ref('premium_plans').on('value', s => {
       const grid = $('premiumGrid'); const adminList = $('adminPremiumList');
       if(!grid) return; grid.innerHTML = ''; if(adminList) adminList.innerHTML = '';
       const data = s.val() || {};
@@ -587,7 +631,7 @@
             <h3>${p.title}</h3>
             <div class="desc">${p.desc}</div>
             <div class="price">${p.price}</div>
-            <a href="https://wa.me/27622686991?text=Hi,%20I%20want%20to%20order%20the%20${encodeURIComponent(p.title)}%20-%20${p.price}" target="_blank" class="btn btn-primary" style="width:100%;">ORDER NOW</a>
+            <button onclick="openCheckout('${k}', '${p.title}', '${p.price}', '${p.desc}')" class="btn btn-primary" style="width:100%;">BUY NOW</button>
           </div>
         `;
         if(adminList) adminList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:10px 0;"><span>${p.title} - ${p.price}</span><button class="btn btn-danger btn-sm" onclick="db.ref('premium_plans/${k}').remove()">DELETE</button></div>`;
@@ -659,10 +703,7 @@
       showToast('Success', 'Free config added');
     }
 
-    // ==========================================
-    // SUPPORTERS (LIKES & DOWNLOADS)
-    // ==========================================
-    
+    // SUPPORTERS
     db.ref('supporters').on('value', s => {
       const grid = $('supportersGrid'); const adminList = $('adminSupportersList');
       if(!grid) return; grid.innerHTML = ''; if(adminList) adminList.innerHTML = '';
@@ -735,10 +776,7 @@
       });
     }
 
-    // ==========================================
-    // COMMUNITY FEED & REPLIES (WITH DELETE PASSWORD)
-    // ==========================================
-    
+    // COMMUNITY
     function setReply(id, name) {
       replyTarget = { id, name };
       $('replyIndicator').style.display = 'block';
@@ -751,7 +789,6 @@
       $('replyIndicator').style.display = 'none';
     }
 
-    // NEW DELETE FUNCTION WITH PASSWORD PROMPT
     function deleteCommunityPost(id) {
       const enteredPass = prompt("Enter password to delete this post:");
       if (enteredPass === DELETE_PASS) {
@@ -870,10 +907,7 @@
       });
     }
 
-    // ==========================================
-    // ADMIN PANEL & SECURITY (FULLSCREEN ALERTS)
-    // ==========================================
-    
+    // ADMIN PANEL & SECURITY
     function verifyPanel() {
       const pass = $('panelPass').value.trim();
       if(pass === ADMIN_PASS) {
@@ -926,7 +960,6 @@
 
     function clearAlerts() { db.ref('security_alerts').remove(); showToast('Cleared', 'Alerts removed'); }
 
-    // AUTO-LOGIN CHECK
     if(sessionStorage.getItem('trelux_admin') === 'true') {
       $('panelLogin').style.display = 'none';
       $('panelContent').style.display = 'block';
