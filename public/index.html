@@ -272,8 +272,8 @@
       </div>
 
       <div class="community-input-row">
-        <input id="comName" placeholder="Your name..." style="flex: 1;">
-        <input id="comMsg" placeholder="Share something..." style="flex: 2;">
+        <input id="comName" placeholder="Your name..." style="flex: 1;" autocomplete="off">
+        <input id="comMsg" placeholder="Share something..." style="flex: 2;" autocomplete="off">
         <button class="btn btn-primary" onclick="postCommunity()">POST</button>
         <button class="btn btn-outline" id="recordBtn" onclick="toggleRecording()">VOICE</button>
       </div>
@@ -344,8 +344,8 @@
         <input type="text" id="setGroupLink" placeholder="https://chat.whatsapp.com/..." autocomplete="off" autocorrect="off">
         <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">WhatsApp Channel Link</label>
         <input type="text" id="setChannelLink" placeholder="https://whatsapp.com/channel/..." autocomplete="off" autocorrect="off">
-        <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px; margin-top:10px;">Order WhatsApp Number (e.g. 27622686991)</label>
-        <input type="text" id="setOrderNumber" placeholder="Enter number without + (e.g., 27622686991)" autocomplete="off" autocorrect="off">
+        <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px; margin-top:10px;">Order WhatsApp Number</label>
+        <input type="text" id="setOrderNumber" placeholder="e.g., 27622686991" autocomplete="off" autocorrect="off">
         <button class="btn btn-primary btn-sm" onclick="saveSettings()">SAVE SETTINGS</button>
       </div>
 
@@ -361,7 +361,7 @@
           <input id="pTitle" placeholder="Plan Name (e.g., MTN 30 Days)" autocomplete="off" autocorrect="off">
           <input id="pPrice" placeholder="Price (e.g., R95)" autocomplete="off" autocorrect="off">
         </div>
-        <input id="pDesc" placeholder="Description (e.g., Unlimited Data)" autocomplete="off" autocorrect="off">
+        <input id="pDesc" placeholder="Description (e.g., 30 Days - Unlimited)" autocomplete="off" autocorrect="off">
         <button class="btn btn-primary btn-sm" onclick="addPremium()">ADD PLAN</button>
         <div id="adminPremiumList" style="margin-top:20px;"></div>
       </div>
@@ -369,7 +369,7 @@
       <div class="card">
         <h2>FREE PLUGS MANAGEMENT</h2>
         <input id="fTitle" placeholder="Config Title (e.g., HC Cloud)" autocomplete="off" autocorrect="off">
-        <input id="fLink" placeholder="MediaFire Download Link (https://www.mediafire.com/...)" autocomplete="off" autocorrect="off">
+        <input id="fLink" placeholder="MediaFire Download Link" autocomplete="off" autocorrect="off">
         <textarea id="fDesc" placeholder="Description..." autocomplete="off" autocorrect="off"></textarea>
         <button class="btn btn-primary btn-sm" onclick="addFree()">POST FREE CONFIG</button>
         <div id="adminFreeList" style="margin-top:20px;"></div>
@@ -546,7 +546,7 @@
   function closeFS() { $('fsOverlay').classList.remove('show'); }
 
   // ==========================================
-  // CHECKOUT SYSTEM (FIXED)
+  // CHECKOUT SYSTEM
   // ==========================================
   let currentCheckoutItem = null;
 
