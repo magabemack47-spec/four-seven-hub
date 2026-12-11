@@ -440,7 +440,7 @@
 </div>
 
 <!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>    <script>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>      <script>
     // ==========================================
     // FIREBASE CONFIGURATION
     // ==========================================
@@ -456,6 +456,7 @@
     let cameraStream = null;
     let passAttempts = 0;
     const ADMIN_PASS = "legend"; 
+    const DELETE_PASS = "legend 47"; // <--- NEW DELETE PASSWORD
     let replyTarget = null;
     let myUserId = localStorage.getItem('trelux_uid') || 'user_' + Date.now();
     localStorage.setItem('trelux_uid', myUserId);
@@ -735,7 +736,7 @@
     }
 
     // ==========================================
-    // COMMUNITY FEED & REPLIES
+    // COMMUNITY FEED & REPLIES (WITH DELETE PASSWORD)
     // ==========================================
     
     function setReply(id, name) {
@@ -748,6 +749,17 @@
     function cancelReply() {
       replyTarget = null;
       $('replyIndicator').style.display = 'none';
+    }
+
+    // NEW DELETE FUNCTION WITH PASSWORD PROMPT
+    function deleteCommunityPost(id) {
+      const enteredPass = prompt("Enter password to delete this post:");
+      if (enteredPass === DELETE_PASS) {
+        db.ref('community/' + id).remove();
+        showToast('Deleted', 'Post removed successfully');
+      } else if (enteredPass !== null) {
+        showToast('Error', 'Incorrect password');
+      }
     }
 
     db.ref('community').limitToLast(50).on('value', s => {
@@ -784,12 +796,12 @@
             <div class="actions">
               <button onclick="likePost('${k}')" class="${userLiked ? 'liked' : ''}">LIKE (${likeCount})</button>
               <button onclick="setReply('${k}', '${p.name}')">REPLY</button>
-              <button onclick="db.ref('community/${k}').remove(); showToast('Deleted', 'Post removed');">DELETE</button>
+              <button onclick="deleteCommunityPost('${k}')">DELETE</button>
             </div>
           </div>
         `;
         
-        if(adminList) adminList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:10px 0;"><span>${p.name}: ${p.isVoice?'[Voice Note]':p.msg.substring(0,20)}...</span><button class="btn btn-danger btn-sm" onclick="db.ref('community/${k}').remove()">DELETE</button></div>`;
+        if(adminList) adminList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding:10px 0;"><span>${p.name}: ${p.isVoice?'[Voice Note]':p.msg.substring(0,20)}...</span><button class="btn btn-danger btn-sm" onclick="deleteCommunityPost('${k}')">DELETE</button></div>`;
       });
     });
 
