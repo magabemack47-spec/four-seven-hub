@@ -313,7 +313,7 @@
     <div class="card" id="panelLogin">
       <h2>ADMIN ACCESS</h2>
       <p style="color:var(--text-muted); margin-bottom:20px;">Enter password to access owner controls.</p>
-      <input type="password" id="panelPass" placeholder="Enter password..." onkeydown="if(event.key==='Enter')verifyPanel()">
+      <input type="password" id="panelPass" placeholder="Enter password..." autocomplete="off" onkeydown="if(event.key==='Enter')verifyPanel()">
       <button class="btn btn-primary" style="width:100%;" onclick="verifyPanel()">UNLOCK</button>
     </div>
 
@@ -341,41 +341,41 @@
       <div class="card">
         <h2>SYSTEM SETTINGS</h2>
         <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">WhatsApp Group Link</label>
-        <input type="text" id="setGroupLink" placeholder="https://chat.whatsapp.com/...">
+        <input type="text" id="setGroupLink" placeholder="https://chat.whatsapp.com/..." autocomplete="off">
         <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">WhatsApp Channel Link</label>
-        <input type="text" id="setChannelLink" placeholder="https://whatsapp.com/channel/...">
+        <input type="text" id="setChannelLink" placeholder="https://whatsapp.com/channel/..." autocomplete="off">
         <button class="btn btn-primary btn-sm" onclick="saveSettings()">SAVE LINKS</button>
       </div>
 
       <div class="card">
         <h2>BROADCAST SYSTEM (5 HOURS)</h2>
-        <textarea id="broadcastInput" placeholder="Type message for all users..."></textarea>
+        <textarea id="broadcastInput" placeholder="Type message for all users..." autocomplete="off"></textarea>
         <button class="btn btn-primary" onclick="setBroadcast()">DEPLOY BROADCAST</button>
       </div>
 
       <div class="card">
         <h2>PREMIUM PLUGS MANAGEMENT</h2>
         <div class="grid-2">
-          <input id="pTitle" placeholder="Plan Name (e.g., MTN 30 Days)">
-          <input id="pPrice" placeholder="Price (e.g., R95)">
+          <input id="pTitle" placeholder="Plan Name (e.g., MTN 30 Days)" autocomplete="off" autocorrect="off">
+          <input id="pPrice" placeholder="Price (e.g., R95)" autocomplete="off" autocorrect="off">
         </div>
-        <input id="pDesc" placeholder="Description (e.g., Unlimited Data)">
+        <input id="pDesc" placeholder="Description (e.g., Unlimited Data)" autocomplete="off" autocorrect="off">
         <button class="btn btn-primary btn-sm" onclick="addPremium()">ADD PLAN</button>
         <div id="adminPremiumList" style="margin-top:20px;"></div>
       </div>
 
       <div class="card">
         <h2>FREE PLUGS MANAGEMENT</h2>
-        <input id="fTitle" placeholder="Config Title (e.g., HC Cloud)">
-        <input id="fLink" placeholder="MediaFire Download Link (https://www.mediafire.com/...)">
-        <textarea id="fDesc" placeholder="Description..."></textarea>
+        <input id="fTitle" placeholder="Config Title (e.g., HC Cloud)" autocomplete="off" autocorrect="off">
+        <input id="fLink" placeholder="MediaFire Download Link (https://www.mediafire.com/...)" autocomplete="off" autocorrect="off">
+        <textarea id="fDesc" placeholder="Description..." autocomplete="off" autocorrect="off"></textarea>
         <button class="btn btn-primary btn-sm" onclick="addFree()">POST FREE CONFIG</button>
         <div id="adminFreeList" style="margin-top:20px;"></div>
       </div>
 
       <div class="card">
         <h2>SUPPORTERS IMAGES</h2>
-        <input id="supTitle" placeholder="Image Title...">
+        <input id="supTitle" placeholder="Image Title..." autocomplete="off" autocorrect="off">
         <input type="file" id="supImage" accept="image/*" style="padding:10px;">
         <button class="btn btn-primary btn-sm" onclick="uploadSupporterImage()">UPLOAD IMAGE</button>
         <div id="adminSupportersList" style="margin-top:20px;"></div>
@@ -415,7 +415,7 @@
     <p style="color:var(--primary); font-family:var(--font-mono); text-align:center; margin-bottom: 20px;" id="checkoutItemDisplay">Item Details</p>
     
     <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">Your Name</label>
-    <input type="text" id="checkoutName" placeholder="Enter your name...">
+    <input type="text" id="checkoutName" placeholder="Enter your name..." autocomplete="off" autocorrect="off">
     
     <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">Payment Method</label>
     <select id="checkoutPayment">
@@ -544,13 +544,25 @@
   function closeFS() { $('fsOverlay').classList.remove('show'); }
 
   // ==========================================
-  // CHECKOUT SYSTEM (NEW)
+  // CHECKOUT SYSTEM (FIXED FOR DAYS/DESC)
   // ==========================================
   let currentCheckoutItem = null;
 
   function openCheckout(id, title, price, desc) {
-    currentCheckoutItem = { title, price, desc };
-    document.getElementById('checkoutItemDisplay').innerText = `${title} - ${price} - ${desc}`;
+    let days = desc;
+    let extraDesc = "Unlimited And stable connection";
+    
+    if (desc.includes('-')) {
+      const parts = desc.split('-');
+      days = parts[0].trim();
+      extraDesc = parts[1].trim();
+    } else if (desc.toLowerCase().includes('unlimited')) {
+       days = "Unlimited";
+       extraDesc = desc;
+    }
+
+    currentCheckoutItem = { title, price, days, extraDesc };
+    document.getElementById('checkoutItemDisplay').innerText = `${title} - ${price}`;
     
     document.getElementById('checkoutName').value = '';
     document.getElementById('checkoutPayment').value = '1 Voucher';
@@ -570,7 +582,7 @@
     
     if(!name) return showToast('Error', 'Please enter your name');
 
-    const message = `TRELUX VPN - NEW ORDER\n\nName: ${name}\nPlug: ${currentCheckoutItem.title}\nPrice: ${currentCheckoutItem.price}\nValid: ${currentCheckoutItem.desc}\n\nPayment: ${payment}\n\nPlease confirm my order...`;
+    const message = `TRELUX VPN - NEW ORDER\n\nName: ${name}\nPlug: ${currentCheckoutItem.title}\nPrice: ${currentCheckoutItem.price}\nValid: ${currentCheckoutItem.days}\nDescription: ${currentCheckoutItem.extraDesc}\n\nPayment: ${payment}\n\nPlease confirm my order...`;
     
     db.ref('total_orders').transaction(v => (v || 0) + 1);
     
