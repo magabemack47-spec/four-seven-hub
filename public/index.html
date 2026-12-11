@@ -341,10 +341,12 @@
       <div class="card">
         <h2>SYSTEM SETTINGS</h2>
         <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">WhatsApp Group Link</label>
-        <input type="text" id="setGroupLink" placeholder="https://chat.whatsapp.com/..." autocomplete="off">
+        <input type="text" id="setGroupLink" placeholder="https://chat.whatsapp.com/..." autocomplete="off" autocorrect="off">
         <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px;">WhatsApp Channel Link</label>
-        <input type="text" id="setChannelLink" placeholder="https://whatsapp.com/channel/..." autocomplete="off">
-        <button class="btn btn-primary btn-sm" onclick="saveSettings()">SAVE LINKS</button>
+        <input type="text" id="setChannelLink" placeholder="https://whatsapp.com/channel/..." autocomplete="off" autocorrect="off">
+        <label class="mono" style="color:var(--text-muted); display:block; margin-bottom:4px; margin-top:10px;">Order WhatsApp Number (e.g. 27622686991)</label>
+        <input type="text" id="setOrderNumber" placeholder="Enter number without + (e.g., 27622686991)" autocomplete="off" autocorrect="off">
+        <button class="btn btn-primary btn-sm" onclick="saveSettings()">SAVE SETTINGS</button>
       </div>
 
       <div class="card">
@@ -544,7 +546,7 @@
   function closeFS() { $('fsOverlay').classList.remove('show'); }
 
   // ==========================================
-  // CHECKOUT SYSTEM (FIXED FOR DAYS/DESC)
+  // CHECKOUT SYSTEM (FIXED)
   // ==========================================
   let currentCheckoutItem = null;
 
@@ -586,8 +588,8 @@
     
     db.ref('total_orders').transaction(v => (v || 0) + 1);
     
-    const waNumber = "27622686991";
-    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    let waNumber = localStorage.getItem('trelux_order_number') || "27622686991";
+    let waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
     
     window.open(waUrl, '_blank');
     closeCheckout();
@@ -629,9 +631,25 @@
     if(d.channel) $('setChannelLink').value = d.channel;
   });
 
+  // Load Order Number from DB
+  db.ref('settings/order_number').on('value', s => {
+    const num = s.val();
+    if(num) {
+      localStorage.setItem('trelux_order_number', num);
+      if($('setOrderNumber')) $('setOrderNumber').value = num;
+    }
+  });
+
   function saveSettings() {
     db.ref('settings/links').set({ group: $('setGroupLink').value.trim(), channel: $('setChannelLink').value.trim() });
-    showToast('Success', 'Links updated');
+    
+    const newOrderNum = $('setOrderNumber').value.trim();
+    if(newOrderNum) {
+      db.ref('settings/order_number').set(newOrderNum);
+      localStorage.setItem('trelux_order_number', newOrderNum);
+    }
+    
+    showToast('Success', 'Settings updated');
   }    db.ref('premium_plans').on('value', s => {
       const grid = $('premiumGrid'); const adminList = $('adminPremiumList');
       if(!grid) return; grid.innerHTML = ''; if(adminList) adminList.innerHTML = '';
